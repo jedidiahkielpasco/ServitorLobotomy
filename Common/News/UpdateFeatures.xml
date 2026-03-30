@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- HugsLib Update News -->
+<Defs>
+<!-- *** UpdateFeatureDef parent ***-->
+	<HugsLib.UpdateFeatureDef Name="SLUpdateFeatureBase" Abstract="True">
+		<modNameReadable>Servitor Lobotomy</modNameReadable>
+		<modIdentifier>ServitorLobotomy</modIdentifier>
+		<linkUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3546332135</linkUrl>
+	</HugsLib.UpdateFeatureDef>
+
+<!-- *** Changenotes ***-->
+	<HugsLib.UpdateFeatureDef ParentName="SLUpdateFeatureBase">
+		<defName>ServitorLobotomy_Overhaul</defName>
+		<assemblyVersion>1.0.0</assemblyVersion>
+		<content><![CDATA[<b>Servitor Lobotomy</b>]]></content>
+	</HugsLib.UpdateFeatureDef>
+</Defs>

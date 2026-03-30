@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!-- ================= Servitor ================= -->
+    <HediffDef>
+        <defName>SL_Servitor</defName>
+        <label>servitor</label>
+        <description>The mind of this individual has been completely erased and rewired into that of a mindless servitor. They possess no free will, no complex emotions, and exist only to serve.</description>
+        <descriptionHyperlinks>
+            <RecipeDef>SL_ServitorLobotomy</RecipeDef>
+        </descriptionHyperlinks>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.7,0.7,0.2)</defaultLabelColor>
+        <comps>
+            <li Class="HediffCompProperties_SkillDecay">
+                <decayPerDayPercentageLevelCurve>
+                    <points>
+                        <li>(0, 0)</li>
+                    </points>
+                </decayPerDayPercentageLevelCurve>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <disabledWorkTags>
+                    <li>Intellectual</li>
+                    <li>Artistic</li>
+                    <li>Social</li>
+                </disabledWorkTags>
+                <statFactors>
+                    <GlobalLearningFactor>0</GlobalLearningFactor>
+                    <CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0</CertaintyLossFactor>
+                </statFactors>
+
+                <capMods>
+                    <li>
+                        <capacity>Talking</capacity>
+                        <postFactor>0</postFactor>
+                    </li>
+                </capMods>
+                <blocksInspirations>true</blocksInspirations>
+                <blocksMentalBreaks>true</blocksMentalBreaks>
+                <socialFightChanceFactor>0</socialFightChanceFactor>
+                <painFactor>0</painFactor>
+                <opinionOfOthersFactor>0</opinionOfOthersFactor>
+                <disablesNeeds>
+                    <li>Mood</li>
+                    <li>Beauty</li>
+                    <li>Outdoors</li>
+                    <li>Comfort</li>
+                    <li>DrugDesire</li>
+                    <li>Indoors</li>
+                    <li>Joy</li>
+                    <li MayRequire="Ludeon.RimWorld.Biotech">KillThirst</li>
+                </disablesNeeds>
+            </li>
+        </stages>
+    </HediffDef>
+
+
+    <!-- ================= Servitor Lobotomy Surgery ================= -->
+    <RecipeDef ParentName="SurgeryFlesh">
+        <defName>SL_ServitorLobotomy</defName>
+        <label>perform servitor lobotomy</label>
+        <description>A brutal surgical lobotomy combined with basic cybernetic rewiring that completely nullifies a subject's free will, emotions, and needs. This turns them into a highly obedient and fearless servitor, but permanently destroys their ability to perform intellectual, social, or artistic tasks.</description>
+        <descriptionHyperlinks>
+            <HediffDef>SL_Servitor</HediffDef>
+        </descriptionHyperlinks>
+        <workerClass>ServitorLobotomy.Recipe_ServitorLobotomy</workerClass>
+        <jobString>Performing servitor lobotomy.</jobString>
+        <isViolation>true</isViolation>
+        <anesthetize>true</anesthetize>
+        <appliedOnFixedBodyParts>
+            <li>Brain</li>
+        </appliedOnFixedBodyParts>
+        <workAmount>5000</workAmount>
+        <deathOnFailedSurgeryChance>0.25</deathOnFailedSurgeryChance>
+        <surgerySuccessChanceFactor>0.5</surgerySuccessChanceFactor>
+        <incompatibleWithHediffTags>
+            <li>SL_Implant</li>
+        </incompatibleWithHediffTags>
+        <addsHediff>SL_Servitor</addsHediff>
+        <skillRequirements>
+            <Medicine>3</Medicine>
+        </skillRequirements>
+        <ingredients>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Medicine</li>
+                    </categories>
+                </filter>
+                <count>3</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <categories>
+                <li>Medicine</li>
+            </categories>
+        </fixedIngredientFilter>
+        <recipeUsers>
+            <li>Human</li>
+            <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+        </recipeUsers>
+        <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+        <researchPrerequisite>Microelectronics</researchPrerequisite>
+    </RecipeDef>
+    
+</Defs>
